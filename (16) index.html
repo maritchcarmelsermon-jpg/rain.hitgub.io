@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Happy Birthday! 🎉</title>
+<style>
+  body{
+    margin:0;
+    background:linear-gradient(to bottom right, #ffdde1, #ee9ca7);
+    font-family: 'Segoe UI', sans-serif;
+    color:#fff;
+    overflow-x:hidden;
+  }
+  h1{
+    text-align:center;
+    font-size:clamp(40px, 6vw, 70px);
+    margin-top:20px;
+    animation: pop 1.2s ease forwards;
+  }
+  @keyframes pop{
+    0%{ transform:scale(0.5); opacity:0; }
+    100%{ transform:scale(1); opacity:1; }
+  }
+  /* Letter typing effect */
+  .letter{
+    max-width:600px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.2);
+    padding:20px;
+    border-radius:15px;
+    font-size:18px;
+    line-height:1.6;
+    white-space: pre-wrap;
+    overflow:hidden;
+    border: 2px solid rgba(255,255,255,0.3);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+  .cake{
+    position:relative;
+    margin:50px auto 0;
+    width:200px;
+    height:150px;
+  }
+  .layer{
+    position:absolute;
+    width:100%;
+    height:50px;
+    background:#ff9aa2;
+    border-radius:10px;
+  }
+  .layer:nth-child(1){
+    bottom:0;
+    background:#ffb7b2;
+  }
+  .layer:nth-child(2){
+    bottom:50px;
+    background:#ffdac1;
+  }
+  .layer:nth-child(3){
+    bottom:100px;
+    background:#e2f0cb;
+  }
+  .candle{
+    position:absolute;
+    top:-40px;
+    width:10px;
+    height:40px;
+    background:#fff;
+    left:calc(50% - 5px);
+  }
+  .flame{
+    position:absolute;
+    top:-20px;
+    left:50%;
+    width:14px;
+    height:20px;
+    margin-left:-7px;
+    background: radial-gradient(circle, #ffeb3b 0%, #ff9800 70%);
+    border-radius:50% 50% 50% 50%;
+    animation: flicker 0.2s infinite alternate;
+    box-shadow:0 0 10px #ff9800;
+  }
+  @keyframes flicker{
+    0%{ transform: scale(1); }
+    100%{ transform: scale(1.05); }
+  }
+  /* Confetti */
+  .confetti{
+    position:fixed;
+    width:10px;
+    height:10px;
+    background: red;
+    animation: fall 3s linear infinite;
+  }
+  @keyframes fall{
+    0%{ transform: translateY(-10px) rotate(0deg); }
+    100%{ transform: translateY(100vh) rotate(360deg); }
+  }
+  button{
+    display:block;
+    margin:40px auto;
+    padding:10px 20px;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    background:#fff;
+    color:#ff4081;
+    font-weight:bold;
+    cursor:pointer;
+  }
+</style>
+</head>
+<body>
+
+<h1>🎉 Happy Birthday, Love! 🎂</h1>
+
+<div class="letter" id="letter"></div>
+
+<div class="cake">
+  <div class="layer"></div>
+  <div class="layer"></div>
+  <div class="layer"></div>
+  <div class="candle">
+    <div class="flame"></div>
+  </div>
+</div>
+
+<button id="playBtn">▶️ Play Birthday Song</button>
+
+<script>
+// Typing effect for the letter
+const letterText = `My Rain,
+
+HAPPY SWEET 17, MY FUTURE ENGINEER ! 💗
+
+- From your maritch`;
+
+let i = 0;
+function typeLetter(){
+  if(i < letterText.length){
+    document.getElementById('letter').textContent += letterText.charAt(i);
+    i++;
+    setTimeout(typeLetter, 50);
+  }
+}
+typeLetter();
+
+// Confetti effect
+function createConfetti(){
+  const confetti = document.createElement('div');
+  confetti.classList.add('confetti');
+  confetti.style.left = Math.random() * window.innerWidth + 'px';
+  confetti.style.backgroundColor = `hsl(${Math.random()*360}, 70%, 60%)`;
+  confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+  document.body.appendChild(confetti);
+  setTimeout(()=>confetti.remove(), 5000);
+}
+setInterval(createConfetti, 200);
+
+// Birthday song using audio file
+const audio = new Audio('https://www.bensound.com/bensound-music/bensound-happybirthday.mp3');
+document.getElementById('playBtn').addEventListener('click', function(){
+  audio.play();
+});
+</script>
+
+</body>
+</html>
